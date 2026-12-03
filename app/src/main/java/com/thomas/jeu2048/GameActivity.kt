@@ -161,7 +161,9 @@ class GameActivity : Activity() {
 
         // La grille prend toute la place qui reste, toujours carrée.
         board = BoardView(this).apply { onSwipe = { d -> this@GameActivity.onSwipe(d) } }
-        column.addView(board, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply {
+        val boardBox = FrameLayout(this)
+        boardBox.addView(board, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        column.addView(boardBox, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply {
             topMargin = dp(14)
             bottomMargin = dp(14)
         })
@@ -173,7 +175,7 @@ class GameActivity : Activity() {
         actions.addView(button(if (day != null) "Recommencer" else "Nouvelle partie") { askRestart() }, weight1())
         column.addView(actions, matchWrap())
 
-        // Bandeau doré pour 4096, 8192… (apparaît en haut de la grille).
+        // Bandeau doré pour 4096, 8192… (apparaît au milieu de la grille).
         banner = text("", 16f, Colors.GOLD_DEEP, Fonts.extra).apply {
             gravity = Gravity.CENTER
             background = roundRect(Colors.GOLD_SOFT, dpf(99), Colors.GOLD, dp(2))
@@ -181,9 +183,7 @@ class GameActivity : Activity() {
             alpha = 0f
             visibility = View.GONE
         }
-        screen.addView(banner, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL or Gravity.TOP).apply {
-            topMargin = dp(150)
-        })
+        boardBox.addView(banner, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
 
         setContentView(screen)
         edgeToEdge(column)
