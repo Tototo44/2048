@@ -33,6 +33,14 @@ class GameActivity : Activity() {
         private const val EXTRA_DAY = "day"
         private const val EXTRA_NEW = "new"
         private const val EXTRA_FROM_CALENDAR = "from_calendar"
+        private const val EXTRA_DEMO = "demo"
+
+        /** Grilles de démonstration pour les captures d'écran (adb shell am start … --es demo big). */
+        private val demos = mapOf(
+            "merge" to intArrayOf(2, 8, 16, 4, 32, 64, 128, 2, 256, 512, 8, 4, 1024, 1024, 4, 2),
+            "big" to intArrayOf(2048, 4096, 8192, 16384, 131072, 65536, 32768, 2, 4, 8, 16, 32, 512, 256, 128, 64),
+            "up" to intArrayOf(4096, 4096, 2, 0, 64, 8, 0, 0, 4, 2, 0, 0, 2, 0, 0, 0),
+        )
 
         /** Défi du jour (reprend la partie en cours s'il y en a une). */
         fun daily(ctx: Context, day: LocalDate, fromCalendar: Boolean = false): Intent =
@@ -84,6 +92,9 @@ class GameActivity : Activity() {
     }
 
     private fun loadOrCreate(): Game {
+        intent.getStringExtra(EXTRA_DEMO)?.let { name ->
+            demos[name]?.let { return Game(Game.DEMO, 1L, it.copyOf(), score = 20_480, moves = 312) }
+        }
         val d = day
         if (d != null) return store.loadGame(d.toString()) ?: Daily.newGame(d).also { store.saveGame(it) }
         if (!intent.getBooleanExtra(EXTRA_NEW, false)) {

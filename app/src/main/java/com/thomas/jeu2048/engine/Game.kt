@@ -53,6 +53,9 @@ class Game(
 ) {
     companion object {
         const val FREE = "free"
+
+        /** Partie de démonstration (captures d'écran) : jamais gardée. */
+        const val DEMO = "demo"
         const val SIZE = 4
 
         fun start(key: String, seed: Long): Game = Game(key, seed).apply {
@@ -88,7 +91,7 @@ class Game(
         }
     }
 
-    val isDaily get() = key != FREE
+    val isDaily get() = key != FREE && key != DEMO
     val maxTile get() = cells.max()
     val canUndo get() = undoLeft > 0 && prev != null
 

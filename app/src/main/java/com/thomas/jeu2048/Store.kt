@@ -47,6 +47,7 @@ class Store(ctx: Context) {
     // ---------- Parties gardées ----------
 
     fun saveGame(g: Game) {
+        if (g.key == Game.DEMO) return
         p.edit().putString("game:${g.key}", g.encode()).apply()
     }
 
@@ -87,7 +88,7 @@ class Store(ctx: Context) {
      * Renvoie sa place dans le classement (1 à 10), ou null si elle n'y entre pas.
      */
     fun recordFree(g: Game): Int? {
-        if (g.isDaily || g.score <= 0) return null
+        if (g.key != Game.FREE || g.score <= 0) return null
         val id = g.seed
         val old = top().firstOrNull { it.id == id }
         val entry = Entry(id, maxOf(g.score, old?.score ?: 0), maxOf(g.maxTile, old?.maxTile ?: 0), LocalDate.now())
