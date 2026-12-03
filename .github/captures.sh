@@ -17,7 +17,17 @@ sleep 20
 
 W=1080; H=2400
 
-act() { adb shell am start -S -W -n "$PKG/.$1" "${@:2}" > /dev/null; }
+act() {
+  local screen=$1
+  shift
+  case $screen in
+    MainActivity) adb shell am start -S -W -n "$PKG/.MainActivity" "$@" > /dev/null ;;
+    GameActivity) adb shell am start -S -W -n "$PKG/.MainActivity" --es open game "$@" > /dev/null ;;
+    CalendarActivity) adb shell am start -S -W -n "$PKG/.MainActivity" --es open calendar > /dev/null ;;
+    TrophiesActivity) adb shell am start -S -W -n "$PKG/.MainActivity" --es open trophies > /dev/null ;;
+    ScoresActivity) adb shell am start -S -W -n "$PKG/.MainActivity" --es open scores > /dev/null ;;
+  esac
+}
 snap() { sleep "${2:-2}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "capture : $1"; }
 # Glisse le doigt sur la grille (au milieu de l'écran, un peu plus bas).
 swipe() {
@@ -36,8 +46,7 @@ screens() {
   act GameActivity --ez new true; snap "${p}02-partie-nouvelle" 3
   for m in left down right down left down up left down right; do swipe $m; sleep 0.6; done
   snap "${p}03-partie-apres-10-coups" 1
-  adb shell input keyevent BACK; sleep 1
-  act MainActivity; snap "${p}04-accueil-partie-en-cours" 3
+  adb shell input keyevent BACK; snap "${p}04-accueil-partie-en-cours" 3
   act GameActivity --es demo merge; snap "${p}05-avant-2048" 3
   swipe left; snap "${p}06-fusion-2048" 0.3
   snap "${p}07-bravo-2048" 2

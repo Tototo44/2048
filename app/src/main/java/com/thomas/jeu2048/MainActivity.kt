@@ -32,6 +32,22 @@ class MainActivity : Activity() {
         scroll.addView(column)
         setContentView(scroll)
         edgeToEdge(column, extraTop = 24)
+        openFromShortcut()
+    }
+
+    /** Pour les captures d'écran : « --es open game|calendar|trophies|scores » ouvre directement un écran. */
+    private fun openFromShortcut() {
+        val target = when (intent.getStringExtra("open")) {
+            "game" -> GameActivity::class.java
+            "calendar" -> CalendarActivity::class.java
+            "trophies" -> TrophiesActivity::class.java
+            "scores" -> ScoresActivity::class.java
+            else -> return
+        }
+        val extras = intent.extras ?: Bundle()
+        extras.remove("open")
+        intent.removeExtra("open")
+        startActivity(Intent(this, target).putExtras(extras))
     }
 
     override fun onResume() {
