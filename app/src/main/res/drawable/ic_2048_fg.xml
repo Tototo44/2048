@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- quatre tuiles : trois vertes et une dorée -->
+    <path android:fillColor="#F4F6F0" android:pathData="M37,32h13a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-13a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#BFE0CD" android:pathData="M58,32h13a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-13a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#E3B98C" android:pathData="M37,53h13a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-13a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#E3B23C" android:pathData="M58,53h13a5,5 0 0 1 5,5v13a5,5 0 0 1 -5,5h-13a5,5 0 0 1 -5,-5v-13a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#FFF6DC" android:pathData="M64.5,57.5l1.6,3.4 3.7,0.4 -2.8,2.5 0.8,3.6 -3.3,-1.9 -3.3,1.9 0.8,-3.6 -2.8,-2.5 3.7,-0.4z" />
+</vector>
