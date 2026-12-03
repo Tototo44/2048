@@ -291,11 +291,13 @@ class GameActivity : Activity() {
         banner.animate().cancel()
         banner.alpha = 0f
         banner.translationY = -dpf(10)
-        banner.animate().alpha(1f).translationY(0f).setDuration(260L).withEndAction {
-            banner.animate().alpha(0f).setStartDelay(1800L).setDuration(400L).withEndAction {
-                banner.visibility = View.GONE
-            }.start()
-        }.start()
+        banner.animate().alpha(1f).translationY(0f).setDuration(260L).start()
+        handler.removeCallbacks(hideBanner)
+        handler.postDelayed(hideBanner, 2200L)
+    }
+
+    private val hideBanner = Runnable {
+        banner.animate().alpha(0f).setDuration(400L).withEndAction { banner.visibility = View.GONE }.start()
     }
 
     private fun showBravo2048() {

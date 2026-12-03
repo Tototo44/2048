@@ -93,6 +93,8 @@ object Tiles {
             fill.color = 0x40E3B23C
             r.set(box.left - 1.5f * density, box.top, box.right + 1.5f * density, box.bottom + 3f * density)
             canvas.drawRoundRect(r, radius, radius, fill)
+            // Couleur opaque : sinon la transparence du halo s'applique aussi au dégradé.
+            fill.color = Colors.WHITE
             fill.shader = if (sp.crown) {
                 // L'opale : les couleurs ondulent doucement.
                 val shift = (sin(now / 6000.0 * 2 * PI).toFloat() + 1f) / 2f * w
